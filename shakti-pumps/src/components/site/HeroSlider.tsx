@@ -1,4 +1,3 @@
-
 // "use client";
 
 // import { useCallback, useEffect, useState } from "react";
@@ -179,9 +178,6 @@
 //   );
 // }
 
-
-
-
 // "use client";
 
 // import { useEffect, useRef, useState } from "react";
@@ -291,9 +287,6 @@
 //   );
 // }
 
-
-
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -313,7 +306,8 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
   }, []);
 
   const handleTimeUpdate = (currentNum: 1 | 2) => {
-    const currentVideo = currentNum === 1 ? video1Ref.current : video2Ref.current;
+    const currentVideo =
+      currentNum === 1 ? video1Ref.current : video2Ref.current;
     if (!currentVideo || !currentVideo.duration) return;
 
     // Switch active video 0.25 seconds before the end for a zero-gap transition
@@ -387,14 +381,12 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
                   <span className="truncate">{ksbDesignation}</span>
                 </p>
               )}
-
               <h1 className="mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-6 sm:text-5xl lg:text-[5rem] drop-shadow-lg">
                 Pumps, Motors, Valves
                 <span className="mt-1 block text-brand-300 drop-shadow-md sm:mt-0">
                   &amp; Spare Parts
                 </span>
               </h1>
-
               <HeroSearch />
             </div>
           </div>

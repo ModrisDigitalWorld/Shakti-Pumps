@@ -60,12 +60,16 @@ export function Footer({ s, categories }: { s: SiteSettings; categories: Categor
             <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
             <li><Link href="/terms" className="hover:text-white">Terms &amp; Conditions</Link></li>
             <li><CookieSettingsButton className="hover:text-white" /></li>
+              <li><Link href="/admin" className="hover:text-white">Login</Link></li>
+
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x py-5 text-xs text-white/50">© {new Date().getFullYear()} {s.businessName}. All Rights Reserved.</div>
-      </div>
+  <div className="container-x py-5 text-xs text-white/50 text-center">
+    © {new Date().getFullYear()} {s.businessName}. All Rights Reserved.
+  </div>
+</div> 
     </footer>
   );
 }

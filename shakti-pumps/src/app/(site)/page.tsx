@@ -239,7 +239,7 @@ export default async function HomePage() {
           </dl>
         </div>
       </section> */}
-      <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-white to-neutral-50/50">
+      {/* <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-white to-neutral-50/50">
         <div className="container-x grid gap-12 py-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-16">
           <div className="space-y-4">
             <p className="eyebrow inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-brand-700">
@@ -254,20 +254,6 @@ export default async function HomePage() {
               spare parts, supplying customers across Haryana from Karnal.
             </p>
           </div>
-
-          {/* <dl className="grid grid-cols-2 gap-4">
-            {["Pumps", "Motors", "Valves", "Spare Parts"].map((f) => (
-              <div
-                key={f}
-                className="group relative overflow-hidden rounded-xl border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
-              >
-                <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-brand-500 to-brand-700 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <dt className="text-lg font-semibold text-brand-950 transition-colors group-hover:text-brand-700">
-                  {f}
-                </dt>
-              </div>
-            ))}
-          </dl> */}
           <ul className="grid grid-cols-2 gap-4">
             {[
               { name: "Pumps", href: "/products?category=pumps" },
@@ -298,7 +284,7 @@ export default async function HomePage() {
             ))}
           </ul>
         </div>
-      </section>
+      </section> */}
 
       {/* 03 — PRODUCT CATEGORIES */}
       <section className="section" id="products">
