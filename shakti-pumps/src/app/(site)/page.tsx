@@ -442,7 +442,7 @@ export default async function HomePage() {
           </Link>
         </div>
       </section> */}
-      <section
+      {/* <section
         className="section bg-gradient-to-b from-neutral-50/50 to-white py-16"
         id="spares"
       >
@@ -495,7 +495,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 06 — SEARCH */}
       {/* <section className="section-alt section" id="search">
@@ -528,7 +528,7 @@ export default async function HomePage() {
       </section> */}
 
       {/* 07 — FEATURED */}
-      {featured.items.length > 0 && (
+      {/* {featured.items.length > 0 && (
         <section className="section" id="featured">
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -543,16 +543,44 @@ export default async function HomePage() {
                 View all products ➔
               </Link>
             </div>
-            {/* <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.items.map((p) => (
-                <ProductCard key={p.id} p={p} />
-              ))}
-            </div> */}
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               {featured.items.map((p) => (
                 <div
                   key={p.id}
                   className="transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <ProductCard p={p} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )} */}
+
+      {/* 07 — FEATURED */}
+      {featured.items.length > 0 && (
+        <section className="section" id="featured">
+          <div className="container-x">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Featured Products</p>
+                <h2 className="h2">Selected products</h2>
+              </div>
+              <Link
+                href="/products"
+                className="group inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-opacity duration-300 hover:opacity-80"
+              >
+                <span>View all products</span>
+                <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">
+                  ➔
+                </span>
+              </Link>
+            </div>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {featured.items.map((p) => (
+                <div
+                  key={p.id}
+                  className="transform-gpu transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.01] hover:shadow-xl active:scale-[0.99]"
                 >
                   <ProductCard p={p} />
                 </div>

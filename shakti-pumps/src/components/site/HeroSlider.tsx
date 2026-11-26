@@ -328,7 +328,7 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
       aria-label="Featured"
       className="relative isolate bg-brand-950 text-white"
     >
-      <div className="grid min-h-[28rem] sm:min-h-[34rem]">
+      <div className="grid min-h-[28rem] sm:min-h-[34rem] lg:min-h-[38rem">
         {/* Background video layer (overflow-hidden kept here so dropdown isn't clipped) */}
         <div
           className="absolute inset-0 overflow-hidden pointer-events-none z-0 bg-brand-950"
@@ -371,7 +371,7 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
         {/* Content */}
         <div className="relative col-start-1 row-start-1 z-40 flex items-center justify-center">
           <div className="container-x relative w-full px-4 py-12 text-center sm:px-10 sm:py-20 lg:px-16 animate-rise">
-            <div className="mx-auto max-w-3xl">
+            <div className="mx-auto max-w-5xl">
               {ksbDesignation && (
                 <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-100 backdrop-blur-md shadow-sm sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[0.18em]">
                   <span
@@ -381,13 +381,19 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
                   <span className="truncate">{ksbDesignation}</span>
                 </p>
               )}
-              <h1 className="mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-6 sm:text-5xl lg:text-[5rem] drop-shadow-lg">
-                Pumps, Motors, Valves
-                <span className="mt-1 block text-brand-300 drop-shadow-md sm:mt-0">
-                  &amp; Spare Parts
-                </span>
+
+              <h1 className="mt-4 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-lg sm:mt-5 sm:text-4xl lg:text-[3.5rem]">
+                Shakti Pumps High-Performance Pumps, Motors, Valves &amp; Spare
+                Parts
               </h1>
-              <HeroSearch />
+
+              <p className="mx-auto mt-3 max-w-3xl font-sans text-sm font-normal text-white/95 drop-shadow sm:mt-4 sm:text-xl">
+                Engineered for Reliability, Delivering Industrial Excellence
+              </p>
+
+              <div className="mx-auto mt-6 max-w-2xl">
+                <HeroSearch />
+              </div>
             </div>
           </div>
         </div>
