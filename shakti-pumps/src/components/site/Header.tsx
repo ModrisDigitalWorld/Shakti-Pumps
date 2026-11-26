@@ -287,7 +287,7 @@ export function Header({ name }: { name: string }) {
                 aria-current={active(l.href) ? "page" : undefined}
                 className={cn(
                   "rounded px-3 py-2 text-lg transition-colors",
-                  active(l.href) ? "text-brand-700" : "text-ink/80 hover:text-brand-700",
+                  active(l.href) ? "text-brand-700" : "text-black hover:text-brand-700",
                 )}
               >
                 {l.label}
