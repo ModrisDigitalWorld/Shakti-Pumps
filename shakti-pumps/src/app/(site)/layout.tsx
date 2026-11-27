@@ -7,6 +7,8 @@ import { getSettings } from "@/lib/settings";
 import { CookieConsent } from "@/components/site/CookieConsent";
 import { siteUrl } from "@/lib/seo";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { ScrollProgress } from "@/components/site/ScrollProgress";
 
 export const revalidate = 60;
 
@@ -15,6 +17,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const base = siteUrl();
   return (
     <>
+      <SmoothScroll />
+      <ScrollProgress />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">
         Skip to content
       </a>

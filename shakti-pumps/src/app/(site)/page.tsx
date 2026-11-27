@@ -990,6 +990,7 @@ import { getSettings } from "@/lib/settings";
 import { pageMeta } from "@/lib/seo";
 import { telHref, waHref } from "@/lib/utils";
 
+
 export const revalidate = 60;
 
 export const metadata: Metadata = {

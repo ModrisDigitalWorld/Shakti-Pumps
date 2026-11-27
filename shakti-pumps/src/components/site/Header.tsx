@@ -316,7 +316,7 @@ export function Header({ name }: { name: string }) {
 
       {/* Must be outside <header>, otherwise the header's backdrop-blur collapses this panel */}
       {open && (
-        <div className="fixed inset-x-0 top-16 z-[45] h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white xl:hidden">
+        <div data-lenis-prevent className="fixed inset-x-0 top-16 z-[45] h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white xl:hidden">
           <nav aria-label="Mobile" className="container-x flex flex-col pb-10 pt-4">
             {NAV_LINKS.map((l) => (
               <Link
