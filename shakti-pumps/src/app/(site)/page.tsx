@@ -1211,7 +1211,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <p className="eyebrow">Featured Products</p>
-                  <h2 className="h2">Selected products</h2>
+                  <h2 className="h2">Selected Products</h2>
                 </div>
                 <Link
                   href="/products"

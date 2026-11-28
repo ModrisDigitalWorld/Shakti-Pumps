@@ -4,7 +4,6 @@ import { COOKIE, verifySessionToken } from "@/lib/session";
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isApi = pathname.startsWith("/api/");
-
   // CSRF defence-in-depth: state-changing API calls must come from our own origin.
   if (isApi && !["GET", "HEAD", "OPTIONS"].includes(req.method)) {
     const origin = req.headers.get("origin");
@@ -16,7 +15,7 @@ export async function middleware(req: NextRequest) {
       } catch {}
       if (!ok) return NextResponse.json({ error: "Bad origin" }, { status: 403 });
     }
-  }
+  } 
 
   if (pathname === "/admin/login" || pathname === "/api/admin/login") return NextResponse.next();
 
