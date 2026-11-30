@@ -422,7 +422,7 @@ export function Header({ name }: { name: string }) {
             <div className="flex items-center gap-2">
               <Link href="/get-a-quote" className="btn btn-primary hidden whitespace-nowrap !rounded-full !py-2.5 pl-5 pr-4 text-[12px] uppercase tracking-[0.12em] sm:inline-flex">
                 Get a Quote
-                <ArrowRight size={16} aria-hidden />
+                {/* <ArrowRight size={16} aria-hidden /> */}
               </Link>
               <button
                 type="button"
@@ -457,7 +457,7 @@ export function Header({ name }: { name: string }) {
             ))}
             <Link href="/get-a-quote" className="btn btn-primary mt-6 !rounded-full py-4 text-base">
               Get a Quote
-              <ArrowRight size={18} aria-hidden />
+              {/* <ArrowRight size={18} aria-hidden /> */}
             </Link>
           </nav>
         </div>
