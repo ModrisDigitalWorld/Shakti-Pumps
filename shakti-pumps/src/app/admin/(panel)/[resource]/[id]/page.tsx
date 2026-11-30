@@ -8,7 +8,7 @@ import { getEntry } from "@/lib/crud";
 
 export const dynamic = "force-dynamic";
 
-const DEFAULTS: Record<string, unknown> = { published: true, selectable: true, sortOrder: 0, availability: "On request", ctaLabel: "View Products" };
+const DEFAULTS: Record<string, unknown> = { published: true, selectable: true, sortOrder: 0, availability: "On request", ctaLabel: "View Products",rating: 5 };
 
 export default async function ResourceEdit({ params }: { params: Promise<{ resource: string; id: string }> }) {
   const { resource, id } = await params;

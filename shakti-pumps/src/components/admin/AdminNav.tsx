@@ -78,6 +78,7 @@ const ITEMS = [
   { label: "Industries", href: "/admin/industries" },
   { label: "Resources", href: "/admin/resources" },
   { label: "FAQs", href: "/admin/faqs" },
+  { label: "Reviews", href: "/admin/reviews" },
   { label: "Site settings", href: "/admin/settings" },
     { label: "Account", href: "/admin/account" },
 ];

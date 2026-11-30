@@ -1,15 +1,17 @@
+
 // import Link from "next/link";
 // import type { ProductRow } from "@/lib/queries";
 // import { Img } from "./Img";
 // import { productHref } from "./links";
 
-// export function ProductCard({ p }: { p: ProductRow }) {
+// export function ProductCard({ p, layout = "grid" }: { p: ProductRow; layout?: "grid" | "row" }) {
+//   const row = layout === "row";
 //   const href = productHref(p);
 //   const quote = `/get-a-quote?${new URLSearchParams({ [p.kind === "spare" ? "spare" : "product"]: p.name }).toString()}`;
 //   return (
-//     <article className="card group flex flex-col overflow-hidden">
-//       <Link href={href} className="block" aria-label={p.name}>
-//         <Img src={p.imageUrl} alt={p.name} fit="contain" className="border-b border-line" />
+//     <article className={row ? "card group flex flex-col overflow-hidden sm:flex-row" : "card group flex flex-col overflow-hidden"}>
+//       <Link href={href} className={row ? "block sm:w-64 sm:shrink-0" : "block"} aria-label={p.name}>
+//         <Img src={p.imageUrl} alt={p.name} fit="contain" className={row ? "border-b border-line sm:h-full sm:border-b-0 sm:border-r" : "border-b border-line"} />
 //       </Link>
 //       <div className="flex flex-1 flex-col p-5">
 //         <div className="flex flex-wrap gap-x-3 text-xs font-semibold uppercase tracking-wider text-brand-600">
@@ -31,11 +33,10 @@
 
 
 
-
-
 import Link from "next/link";
 import type { ProductRow } from "@/lib/queries";
 import { Img } from "./Img";
+import { CompareButton } from "./CompareButton";
 import { productHref } from "./links";
 
 export function ProductCard({ p, layout = "grid" }: { p: ProductRow; layout?: "grid" | "row" }) {
@@ -56,6 +57,7 @@ export function ProductCard({ p, layout = "grid" }: { p: ProductRow; layout?: "g
           <Link href={href} className="hover:text-brand-700">{p.name}</Link>
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{p.shortDescription}</p>
+        {p.kind === "product" && <CompareButton slug={p.slug} name={p.name} />}
         <div className="mt-auto flex gap-2 pt-5">
           <Link href={href} className="btn btn-outline btn-sm flex-1">View Details</Link>
           <Link href={quote} className="btn btn-primary btn-sm flex-1">Request Quote</Link>

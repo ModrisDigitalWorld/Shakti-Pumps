@@ -115,6 +115,18 @@ export const enquiries = pgTable(
   (t) => [index("enquiries_status_idx").on(t.status, t.createdAt)],
 );
 
+export const reviews = pgTable("reviews", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  rating: integer("rating").notNull().default(5),
+  text: text("text").notNull().default(""),
+  reviewDate: text("review_date").notNull().default(""),
+  photoUrl: text("photo_url").notNull().default(""),
+  published: boolean("published").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const settings = pgTable("settings", {
   key: text("key").primaryKey(),
   value: jsonb("value").$type<Record<string, unknown>>().notNull(),

@@ -1,7 +1,7 @@
 import "server-only";
 import { asc, desc, eq, type SQL } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
-import { brands, categories, documents, faqs, industries, products } from "./db/schema";
+import { brands, categories, documents, faqs, industries, products,reviews } from "./db/schema";
 import { RESOURCES, type ResourceConfig } from "./admin-config";
 
 export interface RegistryEntry {
@@ -37,6 +37,7 @@ export const REGISTRY: Record<string, RegistryEntry> = {
   industries: { config: RESOURCES.industries, table: industries, orderBy: [asc(industries.sortOrder), asc(industries.id)] },
   resources: { config: RESOURCES.resources, table: documents, orderBy: [asc(documents.sortOrder), desc(documents.id)] },
   faqs: { config: RESOURCES.faqs, table: faqs, orderBy: [asc(faqs.sortOrder), asc(faqs.id)] },
+   reviews: { config: RESOURCES.reviews, table: reviews, orderBy: [asc(reviews.sortOrder), desc(reviews.id)] },
 };
 
 export const getEntry = (key: string) => REGISTRY[key] ?? null;

@@ -185,7 +185,7 @@
 //                   </li>
 //                 ))}
 //               </ul>
-//             </div> 
+//             </div>
 //           </div>
 
 //           <div
@@ -963,10 +963,6 @@
 //   );
 // }
 
-
-
-
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BadgeCheck, BookOpen, Headphones, Layers, Truck } from "lucide-react";
@@ -989,7 +985,7 @@ import {
 import { getSettings } from "@/lib/settings";
 import { pageMeta } from "@/lib/seo";
 import { telHref, waHref } from "@/lib/utils";
-
+import { ReviewsSection } from "@/components/site/ReviewsSection";
 
 export const revalidate = 60;
 
@@ -1041,18 +1037,27 @@ const RESOURCE_TYPES = [
 ];
 
 export default async function HomePage() {
-  const [s, categories, brands, industries, faqs, docs, featured, prodCount, spareCount] =
-    await Promise.all([
-      getSettings(),
-      getCategories(),
-      getBrands(),
-      getIndustries(),
-      getFaqs(),
-      getDocuments(4),
-      searchProducts({ featured: true, pageSize: 6 }),
-      searchProducts({ kind: "product", pageSize: 1 }),
-      searchProducts({ kind: "spare", pageSize: 1 }),
-    ]);
+  const [
+    s,
+    categories,
+    brands,
+    industries,
+    faqs,
+    docs,
+    featured,
+    prodCount,
+    spareCount,
+  ] = await Promise.all([
+    getSettings(),
+    getCategories(),
+    getBrands(),
+    getIndustries(),
+    getFaqs(),
+    getDocuments(4),
+    searchProducts({ featured: true, pageSize: 6 }),
+    searchProducts({ kind: "product", pageSize: 1 }),
+    searchProducts({ kind: "spare", pageSize: 1 }),
+  ]);
   const call = telHref(s.phone);
   const wa = waHref(s.whatsapp, "Hello, I would like to request a quote.");
 
@@ -1064,7 +1069,13 @@ export default async function HomePage() {
     { n: categories.length, label: "Product categories", suffix: "" },
     { n: industries.length, label: "Industries served", suffix: "" },
     ...(est > 1900 && est <= new Date().getFullYear()
-      ? [{ n: new Date().getFullYear() - est, label: "Years in business", suffix: "+" }]
+      ? [
+          {
+            n: new Date().getFullYear() - est,
+            label: "Years in business",
+            suffix: "+",
+          },
+        ]
       : []),
   ].filter((x) => x.n > 0);
 
@@ -1154,7 +1165,41 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 04 — KSB */}
+      {/* 04 — FEATURED */}
+      {featured.items.length > 0 && (
+        <section className="section" id="featured">
+          <div className="container-x">
+            <Reveal>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="eyebrow">Featured Products</p>
+                  <h2 className="h2">Selected products</h2>
+                </div>
+                <Link
+                  href="/products"
+                  className="group inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-opacity duration-300 hover:opacity-80"
+                >
+                  <span>View all products</span>
+                  <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">
+                    ➔
+                  </span>
+                </Link>
+              </div>
+            </Reveal>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {featured.items.map((p, i) => (
+                <Reveal key={p.id} delay={i * 80} className="h-full">
+                  <div className="h-full transform-gpu transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.01] hover:shadow-xl active:scale-[0.99]">
+                    <ProductCard p={p} />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 05 — KSB */}
       <section className="bg-brand-950 text-white" id="ksb">
         <div className="container-x grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
           <div>
@@ -1202,40 +1247,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* 07 — FEATURED */}
-      {featured.items.length > 0 && (
-        <section className="section" id="featured">
-          <div className="container-x">
-            <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="eyebrow">Featured Products</p>
-                  <h2 className="h2">Selected products</h2>
-                </div>
-                <Link
-                  href="/products"
-                  className="group inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-opacity duration-300 hover:opacity-80"
-                >
-                  <span>View all products</span>
-                  <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">
-                    ➔
-                  </span>
-                </Link>
-              </div>
-            </Reveal>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              {featured.items.map((p, i) => (
-                <Reveal key={p.id} delay={i * 80} className="h-full">
-                  <div className="h-full transform-gpu transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.01] hover:shadow-xl active:scale-[0.99]">
-                    <ProductCard p={p} />
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* 08 — INDUSTRIES */}
       {industries.length > 0 && (
@@ -1307,7 +1318,9 @@ export default async function HomePage() {
                     <h3 className="mt-4 text-sm font-semibold uppercase tracking-widest text-brand-950 transition-colors group-hover:text-brand-700">
                       {t}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {d}
+                    </p>
                   </div>
                 </Reveal>
               );
@@ -1583,6 +1596,8 @@ export default async function HomePage() {
               />
             )}
           </div>
+
+          <ReviewsSection />
         </div>
       </section>
     </>

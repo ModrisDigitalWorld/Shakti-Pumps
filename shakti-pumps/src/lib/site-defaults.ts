@@ -18,6 +18,8 @@ export interface SiteSettings {
   twitter: string;
   linkedin: string;
   youtube: string;
+  googleReviewsUrl: string;
+  googleWriteReviewUrl: string;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -42,4 +44,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   twitter: "",
   linkedin: "",
   youtube: "",
+  googleReviewsUrl: "", 
+  googleWriteReviewUrl: ""
 };

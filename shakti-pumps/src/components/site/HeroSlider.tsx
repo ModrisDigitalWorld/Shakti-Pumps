@@ -287,6 +287,127 @@
 //   );
 // }
 
+
+
+
+
+// "use client";
+
+// import { useEffect, useRef, useState } from "react";
+// import { HeroSearch } from "./HeroSearch";
+
+// const BACKGROUND_VIDEO = "/video/hero-bg.mp4";
+// const POSTER_IMAGE = "/slides/slide-1.jpg";
+
+// export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
+//   const [activeVideo, setActiveVideo] = useState<1 | 2>(1);
+//   const video1Ref = useRef<HTMLVideoElement>(null);
+//   const video2Ref = useRef<HTMLVideoElement>(null);
+
+//   useEffect(() => {
+//     video1Ref.current?.play().catch(() => {});
+//     video2Ref.current?.play().catch(() => {});
+//   }, []);
+
+//   const handleTimeUpdate = (currentNum: 1 | 2) => {
+//     const currentVideo =
+//       currentNum === 1 ? video1Ref.current : video2Ref.current;
+//     if (!currentVideo || !currentVideo.duration) return;
+
+//     // Switch active video 0.25 seconds before the end for a zero-gap transition
+//     if (currentVideo.duration - currentVideo.currentTime <= 0.25) {
+//       const nextNum = currentNum === 1 ? 2 : 1;
+//       const nextVideo = nextNum === 1 ? video1Ref.current : video2Ref.current;
+
+//       if (nextVideo) {
+//         nextVideo.currentTime = 0;
+//         nextVideo.play().catch(() => {});
+//         setActiveVideo(nextNum);
+//       }
+//     }
+//   };
+
+//   return (
+//     <section
+//       aria-label="Featured"
+//       className="relative isolate bg-brand-950 text-white"
+//     >
+//       <div className="grid min-h-[28rem] sm:min-h-[34rem] lg:min-h-[38rem">
+//         {/* Background video layer (overflow-hidden kept here so dropdown isn't clipped) */}
+//         <div
+//           className="absolute inset-0 overflow-hidden pointer-events-none z-0 bg-brand-950"
+//           aria-hidden="true"
+//         >
+//           {/* Video 1 */}
+//           <video
+//             ref={video1Ref}
+//             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
+//               activeVideo === 1 ? "opacity-100 z-10" : "opacity-0 z-0"
+//             }`}
+//             poster={POSTER_IMAGE}
+//             muted
+//             playsInline
+//             preload="auto"
+//             onTimeUpdate={() => handleTimeUpdate(1)}
+//           >
+//             <source src={BACKGROUND_VIDEO} type="video/mp4" />
+//           </video>
+
+//           {/* Video 2 */}
+//           <video
+//             ref={video2Ref}
+//             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
+//               activeVideo === 2 ? "opacity-100 z-10" : "opacity-0 z-0"
+//             }`}
+//             poster={POSTER_IMAGE}
+//             muted
+//             playsInline
+//             preload="auto"
+//             onTimeUpdate={() => handleTimeUpdate(2)}
+//           >
+//             <source src={BACKGROUND_VIDEO} type="video/mp4" />
+//           </video>
+
+//           {/* Dark gradient overlay */}
+//           <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/70 sm:bg-gradient-to-r sm:from-black/60 sm:via-black/40 sm:to-black/60 z-20" />
+//         </div>
+
+//         {/* Content */}
+//         <div className="relative col-start-1 row-start-1 z-40 flex items-center justify-center">
+//           <div className="container-x relative w-full px-4 py-12 text-center sm:px-10 sm:py-20 lg:px-16 animate-rise">
+//             <div className="mx-auto max-w-5xl">
+//               {ksbDesignation && (
+//                 <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-100 backdrop-blur-md shadow-sm sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[0.18em]">
+//                   <span
+//                     className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-300 animate-pulse sm:h-2 sm:w-2"
+//                     aria-hidden
+//                   />
+//                   <span className="truncate">{ksbDesignation}</span>
+//                 </p>
+//               )}
+
+//               <h1 className="mt-4 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-lg sm:mt-5 sm:text-4xl lg:text-[3.5rem]">
+//                 Shakti Pumps High-Performance Pumps, Motors, Valves &amp; Spare
+//                 Parts
+//               </h1>
+
+//               <p className="mx-auto mt-3 max-w-3xl font-sans text-sm font-normal text-white/95 drop-shadow sm:mt-4 sm:text-xl">
+//                 Engineered for Reliability, Delivering Industrial Excellence
+//               </p>
+
+//               <div className="mx-auto mt-6 max-w-2xl">
+//                 <HeroSearch />
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -325,10 +446,10 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
 
   return (
     <section
-      aria-label="Featured"
+      aria-label="Hero showcase"
       className="relative isolate bg-brand-950 text-white"
     >
-      <div className="grid min-h-[28rem] sm:min-h-[34rem] lg:min-h-[38rem">
+      <div className="grid grid-cols-[minmax(0,1fr)] min-h-[28rem] sm:min-h-[34rem] lg:min-h-[38rem]">
         {/* Background video layer (overflow-hidden kept here so dropdown isn't clipped) */}
         <div
           className="absolute inset-0 overflow-hidden pointer-events-none z-0 bg-brand-950"
@@ -370,7 +491,7 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
 
         {/* Content */}
         <div className="relative col-start-1 row-start-1 z-40 flex items-center justify-center">
-          <div className="container-x relative w-full px-4 py-12 text-center sm:px-10 sm:py-20 lg:px-16 animate-rise">
+          <div className="container-x relative w-full px-4 pb-12 pt-[calc(5.25rem+2.5rem)] text-center sm:px-10 sm:pb-20 sm:pt-[calc(5.25rem+3rem)] lg:px-16 animate-rise">
             <div className="mx-auto max-w-5xl">
               {ksbDesignation && (
                 <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-100 backdrop-blur-md shadow-sm sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[0.18em]">
@@ -383,12 +504,11 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
               )}
 
               <h1 className="mt-4 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-lg sm:mt-5 sm:text-4xl lg:text-[3.5rem]">
-                Shakti Pumps High-Performance Pumps, Motors, Valves &amp; Spare
-                Parts
+               Shakti Pumps High-Performance Pumps, &amp;  Motors, Valves & Spare Parts
               </h1>
 
               <p className="mx-auto mt-3 max-w-3xl font-sans text-sm font-normal text-white/95 drop-shadow sm:mt-4 sm:text-xl">
-                Engineered for Reliability, Delivering Industrial Excellence
+               Engineered for Reliability, Delivering Industrial Excellence
               </p>
 
               <div className="mx-auto mt-6 max-w-2xl">

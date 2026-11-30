@@ -25,6 +25,7 @@ export interface Field {
   relation?: "brands" | "categories";
   /** Occupy half the form width on desktop. */
   half?: boolean;
+  min?: number; max?: number;
 }
 
 export interface Column {
@@ -207,6 +208,24 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       ...publishFields,
     ],
   },
+  reviews: {
+  key: "reviews", label: "Reviews", singular: "Review",
+  description: "Copy only real reviews from your public Google listing, exactly as written. Never invent or edit them.",
+  columns: [
+    { name: "name", label: "Reviewer" },
+    { name: "rating", label: "Stars" },
+    { name: "reviewDate", label: "When" },
+    { name: "published", label: "Live", type: "bool" },
+  ],
+  fields: [
+    { name: "name", label: "Reviewer name", type: "text", required: true, half: true },
+    { name: "rating", label: "Stars (1–5)", type: "number", required: true, half: true, min: 1, max: 5 },
+    { name: "text", label: "Review text", type: "textarea", help: "Paste exactly as on Google. May be empty for star-only reviews." },
+    { name: "reviewDate", label: "When (as shown on Google)", type: "text", half: true, placeholder: "e.g. 2 months ago" },
+    { name: "photoUrl", label: "Reviewer photo (optional)", type: "image", half: true },
+    ...publishFields,
+  ],
+},
 };
 
 export const SETTINGS_FIELDS: Field[] = [
@@ -221,6 +240,8 @@ export const SETTINGS_FIELDS: Field[] = [
   { name: "address", label: "Address", type: "textarea", required: true },
   { name: "mapEmbedUrl", label: "Google Maps embed URL", type: "text", help: "Google Maps → Share → Embed a map → copy the src URL." },
   { name: "establishedYear", label: "Established year (optional)", type: "text", half: true, help: "Only if verified. Leave empty to hide." },
+  { name: "googleReviewsUrl", label: "Google reviews link", type: "text", half: true, placeholder: "https://www.google.com/maps/place/...", help: "Shows a \"Read all reviews on Google\" button. Leave empty to hide." },
+{ name: "googleWriteReviewUrl", label: "Google \"write a review\" link (optional)", type: "text", half: true, placeholder: "https://g.page/r/.../review", help: "Shows a \"Write a review\" button." },
   // { name: "heroImageUrl", label: "Home hero image", type: "image", help: "One high-quality industrial / product photograph." },
     { name: "facebook", label: "Facebook page URL", type: "text", half: true, placeholder: "https://www.facebook.com/yourpage", help: "Leave empty to hide the icon." },
   { name: "instagram", label: "Instagram URL", type: "text", half: true, placeholder: "https://www.instagram.com/yourhandle" },
@@ -243,7 +264,8 @@ export function buildSchema(fields: Field[]) {
     let s: z.ZodTypeAny;
     switch (f.type) {
       case "number":
-        s = z.coerce.number().int().min(-100000).max(100000);
+        // s = z.coerce.number().int().min(-100000).max(100000);
+       s= z.coerce.number().int().min(f.min ?? -100000).max(f.max ?? 100000)
         break;
       case "boolean":
         s = z.boolean();

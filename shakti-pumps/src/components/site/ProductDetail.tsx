@@ -1,8 +1,12 @@
+
 // import Link from "next/link";
+// import { Check } from "lucide-react";
 // import { notFound } from "next/navigation";
 // import { EnquiryForm } from "@/components/site/EnquiryForm";
 // import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-// import { Img } from "@/components/site/Img";
+// import { ProductGallery } from "@/components/site/ProductGallery";
+// import { ProductTabs, type Tab } from "@/components/site/ProductTabs";
+// import { StickyQuoteBar } from "@/components/site/StickyQuoteBar";
 // import { JsonLd } from "@/components/site/JsonLd";
 // import { ProductCard } from "@/components/site/ProductCard";
 // import { getProductBySlug, getRelated } from "@/lib/queries";
@@ -34,8 +38,84 @@
 //     : [];
 //   const infoRows = info.filter(([, v]) => v);
 
+//   const tabs: Tab[] = [];
+//   if (p.overview || p.features.length > 0) {
+//     tabs.push({
+//       id: "overview",
+//       label: spare ? "Notes" : "Overview",
+//       content: (
+//         <div className="max-w-4xl space-y-8">
+//           {p.overview && <p className="whitespace-pre-line text-base leading-relaxed text-muted">{p.overview}</p>}
+//           {p.features.length > 0 && (
+//             <div>
+//               <h2 className="text-lg font-semibold text-brand-950">Key features</h2>
+//               <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+//                 {p.features.map((f) => (
+//                   <li key={f} className="flex gap-3 text-muted">
+//                     <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700"><Check size={13} strokeWidth={3} aria-hidden /></span>
+//                     {f}
+//                   </li>
+//                 ))}
+//               </ul>
+//             </div>
+//           )}
+//         </div>
+//       ),
+//     });
+//   }
+//   if (p.specs.length > 0) {
+//     tabs.push({
+//       id: "specs",
+//       label: "Specifications",
+//       content: (
+//         <table className="w-full max-w-4xl overflow-hidden rounded-lg border border-line text-sm">
+//           <tbody>
+//             {p.specs.map((sp, i) => (
+//               <tr key={sp.label} className={i % 2 ? "bg-white" : "bg-surface"}>
+//                 <th scope="row" className="w-2/5 px-4 py-3 text-left font-semibold text-brand-950">{sp.label}</th>
+//                 <td className="px-4 py-3 text-muted">{sp.value}</td>
+//               </tr>
+//             ))}
+//           </tbody>
+//         </table>
+//       ),
+//     });
+//   }
+//   if (!spare && (p.applications.length > 0 || p.models.length > 0)) {
+//     tabs.push({
+//       id: "applications",
+//       label: "Applications & models",
+//       content: (
+//         <div className="grid max-w-4xl gap-10 sm:grid-cols-2">
+//           {p.applications.length > 0 && (
+//             <div>
+//               <h2 className="text-lg font-semibold text-brand-950">Applications</h2>
+//               <ul className="mt-4 space-y-2.5">
+//                 {p.applications.map((a) => (
+//                   <li key={a} className="flex gap-3 text-muted">
+//                     <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700"><Check size={13} strokeWidth={3} aria-hidden /></span>
+//                     {a}
+//                   </li>
+//                 ))}
+//               </ul>
+//             </div>
+//           )}
+//           {p.models.length > 0 && (
+//             <div>
+//               <h2 className="text-lg font-semibold text-brand-950">Available models</h2>
+//               <ul className="mt-4 flex flex-wrap gap-2">
+//                 {p.models.map((m) => <li key={m} className="rounded-md border border-line bg-white px-3 py-1.5 text-sm text-ink">{m}</li>)}
+//               </ul>
+//             </div>
+//           )}
+//         </div>
+//       ),
+//     });
+//   }
+
 //   return (
 //     <>
+//       <StickyQuoteBar name={p.name} waHref={wa} label={spare ? "Send Enquiry" : "Request a Quote"} />
 //       <div className="border-b border-line bg-surface">
 //         <div className="container-x py-4">
 //           <Breadcrumbs
@@ -50,20 +130,7 @@
 
 //       <section className="section !py-10 lg:!py-14">
 //         <div className="container-x grid gap-10 lg:grid-cols-2">
-//           <div>
-//             <Img src={p.imageUrl} alt={p.name} ratio="4/3" fit="contain" priority sizes="(min-width: 1024px) 50vw, 100vw" className="rounded-md border border-line" />
-//             {p.gallery.length > 0 && (
-//               <ul className="mt-3 grid grid-cols-4 gap-3">
-//                 {p.gallery.slice(0, 8).map((g, i) => (
-//                   <li key={g + i}>
-//                     <a href={g} target="_blank" rel="noopener noreferrer" aria-label={`View image ${i + 1} of ${p.name}`}>
-//                       <Img src={g} alt={`${p.name} — view ${i + 2}`} ratio="1/1" fit="contain" sizes="120px" className="rounded border border-line" />
-//                     </a>
-//                   </li>
-//                 ))}
-//               </ul>
-//             )}
-//           </div>
+//           <ProductGallery images={[p.imageUrl, ...p.gallery].filter((x): x is string => !!x)} name={p.name} />
 
 //           <div>
 //             <div className="flex flex-wrap gap-x-4 text-xs font-semibold uppercase tracking-wider text-brand-600">
@@ -72,6 +139,15 @@
 //             </div>
 //             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-brand-950 sm:text-4xl">{p.name}</h1>
 //             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{p.shortDescription}</p>
+//             {!spare && p.specs.length > 0 && (
+//               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Key specifications">
+//                 {p.specs.slice(0, 3).map((sp) => (
+//                   <li key={sp.label} className="rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-xs text-brand-900">
+//                     <span className="font-semibold">{sp.label}:</span> {sp.value}
+//                   </li>
+//                 ))}
+//               </ul>
+//             )}
 //             {p.availability && <p className="mt-5 text-sm"><span className="font-semibold text-brand-950">Availability:</span> <span className="text-muted">{p.availability}</span></p>}
 
 //             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -94,56 +170,10 @@
 //         </div>
 //       </section>
 
-//       {(p.overview || p.features.length > 0 || p.specs.length > 0 || p.applications.length > 0 || (!spare && p.models.length > 0)) && (
+//       {tabs.length > 0 && (
 //         <section className="border-t border-line bg-white py-12 lg:py-16">
-//           <div className="container-x grid gap-12 lg:grid-cols-3">
-//             <div className="space-y-10 lg:col-span-2">
-//               {p.overview && (
-//                 <div>
-//                   <h2 className="text-xl font-semibold text-brand-950">{spare ? "Additional notes" : "Overview"}</h2>
-//                   <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-muted">{p.overview}</p>
-//                 </div>
-//               )}
-//               {p.features.length > 0 && (
-//                 <div>
-//                   <h2 className="text-xl font-semibold text-brand-950">Key features</h2>
-//                   <ul className="mt-3 grid gap-x-8 gap-y-2 text-muted sm:grid-cols-2">
-//                     {p.features.map((f) => (
-//                       <li key={f} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden />{f}</li>
-//                     ))}
-//                   </ul>
-//                 </div>
-//               )}
-//               {p.specs.length > 0 && (
-//                 <div>
-//                   <h2 className="text-xl font-semibold text-brand-950">Technical specifications</h2>
-//                   <table className="mt-3 w-full border-y border-line text-sm">
-//                     <tbody className="divide-y divide-line">
-//                       {p.specs.map((sp) => (
-//                         <tr key={sp.label}>
-//                           <th scope="row" className="w-2/5 py-3 pr-4 text-left font-semibold text-brand-950">{sp.label}</th>
-//                           <td className="py-3 text-muted">{sp.value}</td>
-//                         </tr>
-//                       ))}
-//                     </tbody>
-//                   </table>
-//                 </div>
-//               )}
-//             </div>
-//             <aside className="space-y-10">
-//               {p.applications.length > 0 && !spare && (
-//                 <div>
-//                   <h2 className="text-xl font-semibold text-brand-950">Applications</h2>
-//                   <ul className="mt-3 space-y-2 text-muted">{p.applications.map((a) => <li key={a}>{a}</li>)}</ul>
-//                 </div>
-//               )}
-//               {p.models.length > 0 && !spare && (
-//                 <div>
-//                   <h2 className="text-xl font-semibold text-brand-950">Available models</h2>
-//                   <ul className="mt-3 flex flex-wrap gap-2">{p.models.map((m) => <li key={m} className="rounded border border-line px-3 py-1.5 text-sm text-ink">{m}</li>)}</ul>
-//                 </div>
-//               )}
-//             </aside>
+//           <div className="container-x">
+//             <ProductTabs tabs={tabs} />
 //           </div>
 //         </section>
 //       )}
@@ -199,6 +229,8 @@
 
 
 
+
+
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -209,7 +241,7 @@ import { ProductTabs, type Tab } from "@/components/site/ProductTabs";
 import { StickyQuoteBar } from "@/components/site/StickyQuoteBar";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ProductCard } from "@/components/site/ProductCard";
-import { getProductBySlug, getRelated } from "@/lib/queries";
+import { getProductBySlug, getRelated, getSparesFor } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
 import { siteUrl } from "@/lib/seo";
 import { telHref, waHref } from "@/lib/utils";
@@ -217,8 +249,8 @@ import { telHref, waHref } from "@/lib/utils";
 export async function ProductDetail({ slug, kind }: { slug: string; kind: "product" | "spare" }) {
   const p = await getProductBySlug(slug, kind);
   if (!p) notFound();
-  const [s, related] = await Promise.all([getSettings(), getRelated(p)]);
   const spare = kind === "spare";
+  const [s, related, spares] = await Promise.all([getSettings(), getRelated(p), spare ? Promise.resolve([]) : getSparesFor(p)]);
   const base = siteUrl();
   const listHref = spare ? "/spare-parts" : "/products";
   const call = telHref(s.phone);
@@ -406,6 +438,19 @@ export async function ProductDetail({ slug, kind }: { slug: string; kind: "produ
               {related.map((r) => <ProductCard key={r.id} p={r} />)}
             </div>
             <Link href={listHref} className="mt-8 inline-block text-sm font-semibold text-brand-700">← Back to {spare ? "spare parts" : "products"}</Link>
+          </div>
+        </section>
+      )}
+
+      {spares.length > 0 && (
+        <section className="section-alt section">
+          <div className="container-x">
+            <h2 className="text-2xl font-semibold tracking-tight text-brand-950">You may also need: spare parts</h2>
+            <p className="mt-2 text-sm text-muted">Commonly needed parts for {p.brandName ?? "this"} equipment. Send us the exact model and we will confirm the right part.</p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {spares.map((r) => <ProductCard key={r.id} p={r} />)}
+            </div>
+            <Link href="/spare-parts" className="mt-8 inline-block text-sm font-semibold text-brand-700">Browse all spare parts →</Link>
           </div>
         </section>
       )}
