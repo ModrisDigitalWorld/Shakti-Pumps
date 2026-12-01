@@ -1200,7 +1200,7 @@ export default async function HomePage() {
       )}
 
       {/* 05 — KSB */}
-      <section className="bg-brand-950 text-white" id="ksb">
+      {/* <section className="bg-brand-950 text-white" id="ksb">
         <div className="container-x grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">
@@ -1246,7 +1246,7 @@ export default async function HomePage() {
             )}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 08 — INDUSTRIES */}
       {industries.length > 0 && (
