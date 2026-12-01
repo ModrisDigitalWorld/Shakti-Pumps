@@ -383,7 +383,7 @@ export function Header({ name }: { name: string }) {
     <>
       {/* Transparent wrapper, 84px tall (5.25rem), pulled up (-mb) so the page's hero sits behind the floating pill. */}
       <header className="sticky top-0 z-50 -mb-[5.25rem] py-2.5">
-        <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 min-[1620px]:max-w-[1480px]">
+        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 min-[1620px]:max-w-[1480px]">
           <div className="flex h-16 items-center justify-between gap-3 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-2 shadow-[0_6px_24px_-12px_rgb(15_23_42/0.25)]">
             {/* logo tile */}
             <Link href="/" aria-label={`${name} Home`} className="flex h-full items-center rounded-full border border-line bg-surface px-4 transition-colors hover:border-brand-300">
