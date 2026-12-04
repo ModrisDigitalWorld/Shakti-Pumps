@@ -157,7 +157,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
 
   return (
     <>
-      <PageHero eyebrow="Products" title={activeCat ? activeCat.name : "Pumps, Motors, Valves & Industrial Components"}>
+      <PageHero eyebrow="Products" title={activeCat ? activeCat.name + " Dealers in Karnal" : "Pumps, Motors, Valves & Industrial Components"}>
         {activeCat?.description || "Products built around your requirement. Search by name, model or application, then request a quote."}
       </PageHero>
 

@@ -970,7 +970,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { FaqList } from "@/components/site/Faq";
 import { Img } from "@/components/site/Img";
 import { ProductCard } from "@/components/site/ProductCard";
-import { HeroSlider } from "@/components/site/HeroSlider";
+import { HeroVideo } from "@/components/site/HeroVideo";
 import { CountUp } from "@/components/site/CountUp";
 import { Reveal } from "@/components/site/Reveal";
 import { brandHref, categoryHref } from "@/components/site/links";
@@ -986,6 +986,7 @@ import { getSettings } from "@/lib/settings";
 import { pageMeta } from "@/lib/seo";
 import { telHref, waHref } from "@/lib/utils";
 import { ReviewsSection } from "@/components/site/ReviewsSection";
+import { HeroSlider } from "@/components/site/HeroSlider";
 
 export const revalidate = 60;
 
@@ -1082,10 +1083,11 @@ export default async function HomePage() {
   return (
     <>
       {/* 01 — HERO */}
+      {/* <HeroVideo ksbDesignation={s.ksbDesignation} /> */}
       <HeroSlider ksbDesignation={s.ksbDesignation} />
 
       {/* STATS */}
-      {stats.length > 0 && (
+      {/* {stats.length > 0 && (
         <section className="bg-brand-950 text-white" aria-label="At a glance">
           <div className="container-x grid grid-cols-2 gap-y-8 py-10 md:grid-flow-col md:auto-cols-fr lg:py-12">
             {stats.map((x) => (
@@ -1103,19 +1105,41 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
-      )}
+      )} */}
+
+      {/* 02 — INTRO HEADING */}
+      <section className="border-b border-line/60 bg-neutral-50/70 pt-12 pb-6 sm:pt-16 sm:pb-8">
+        <div className="container-x text-center">
+          <Reveal>
+            <h1 className="mx-auto max-w-4xl text-xl font-bold uppercase tracking-[0.08em] text-brand-800 sm:text-xl lg:text-2xl">
+              Best Industrial Products Dealers in Karnal Haryana
+            </h1>
+          </Reveal>
+        </div>
+      </section>
 
       {/* 03 — PRODUCT CATEGORIES */}
       <section className="section" id="products">
         <div className="container-x">
-          <Reveal>
-            <p className="eyebrow inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-brand-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-600"></span>
+          {/* <Reveal>
+            <p className="eyebrow inline-flex items-center justify-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-brand-700">
               Our Products
             </p>
             <h2 className="h2 max-w-2xl">
               Products Built Around Your Requirement
             </h2>
+          </Reveal> */}
+          <Reveal className="flex flex-col items-center text-center">
+            {/* <p className="eyebrow inline-flex items-center justify-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-brand-700">
+              Our Products
+            </p> */}
+            <div className="group flex flex-col items-center">
+              <h2 className="h2 mt-2 max-w-2xl ">Our Products</h2>
+              <div
+                aria-hidden
+                className="mt-2 h-1 w-16 origin-center rounded-full bg-brand-600 transition-all duration-500 ease-out group-hover:w-28 group-hover:bg-brand-500"
+              />
+            </div>
           </Reveal>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((c, i) => (
@@ -1169,7 +1193,7 @@ export default async function HomePage() {
       {featured.items.length > 0 && (
         <section className="section" id="featured">
           <div className="container-x">
-            <Reveal>
+            {/* <Reveal>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <p className="eyebrow">Featured Products</p>
@@ -1184,6 +1208,31 @@ export default async function HomePage() {
                     ➔
                   </span>
                 </Link>
+              </div>
+            </Reveal> */}
+            <Reveal>
+              <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
+                <div className="hidden md:block" />
+
+                <div className="group flex flex-col items-center">
+                  <h2 className="h2 mt-2 max-w-1xl ">Selected Products</h2>
+                  <div
+                    aria-hidden
+                    className="mt-2 h-1 w-16 origin-center rounded-full bg-brand-600 transition-all duration-500 ease-out group-hover:w-28 group-hover:bg-brand-500"
+                  />
+                </div>
+
+                <div className="flex justify-center md:justify-end">
+                  <Link
+                    href="/products"
+                    className="group inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-opacity duration-300 hover:opacity-80"
+                  >
+                    <span>View all products</span>
+                    <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">
+                      ➔
+                    </span>
+                  </Link>
+                </div>
               </div>
             </Reveal>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
@@ -1252,9 +1301,20 @@ export default async function HomePage() {
       {industries.length > 0 && (
         <section className="section-alt section" id="industries">
           <div className="container-x">
-            <Reveal>
+            {/* <Reveal>
               <p className="eyebrow">Applications</p>
               <h2 className="h2">Solutions for Different Applications</h2>
+            </Reveal> */}
+            <Reveal>
+              <div className="group flex flex-col items-center text-center">
+                <h2 className="h2 mt-2  sm:whitespace-nowrap">
+                  Solutions for Different Applications
+                </h2>
+                <div
+                  aria-hidden
+                  className="mt-2 h-1 w-16 origin-center rounded-full bg-brand-600 transition-all duration-500 ease-out group-hover:w-28 group-hover:bg-brand-500"
+                />
+              </div>
             </Reveal>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {industries.map((it, i) => (
@@ -1297,13 +1357,15 @@ export default async function HomePage() {
       <section className="section bg-white py-16" id="why">
         <div className="container-x">
           <Reveal>
-            <p className="eyebrow inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-brand-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-600"></span>
-              Why choose {s.businessName}
-            </p>
-            <h2 className="h2 mt-3 font-bold tracking-tight text-brand-950">
-              Factual. Practical. Dependable.
-            </h2>
+            <div className="flex flex-col items-center text-center">
+              <h2 className="h2 mt-3 font-bold tracking-tight text-brand-950 sm:whitespace-nowrap">
+                Why choose {s.businessName}
+              </h2>
+              <div
+                aria-hidden
+                className="mt-2 h-1 w-16 origin-center rounded-full bg-brand-600 transition-all duration-500 ease-out group-hover:w-28 group-hover:bg-brand-500"
+              />
+            </div>
           </Reveal>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -1330,7 +1392,7 @@ export default async function HomePage() {
       </section>
 
       {/* 10 — ABOUT */}
-      <section className="section-alt section" id="about">
+      {/* <section className="section-alt section" id="about">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-brand-700">
@@ -1363,18 +1425,29 @@ export default async function HomePage() {
             />
           )}
         </div>
-      </section>
+      </section> */}
 
       {/* 11 — BRANDS */}
       {brands.length > 0 && (
         <section className="section" id="brands">
           <div className="container-x">
-            <Reveal>
+            {/* <Reveal>
               <p className="eyebrow inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-brand-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-600"></span>
                 Our brands &amp; product associations
               </p>
               <h2 className="h2">Brands we deal with</h2>
+            </Reveal> */}
+            <Reveal>
+              <div className="group flex flex-col items-center text-center">
+                <h2 className="h2 mt-3 sm:whitespace-nowrap">
+                  Brands we deal with
+                </h2>
+                <div
+                  aria-hidden
+                  className="mt-2 h-1 w-16 origin-center rounded-full bg-brand-600 transition-all duration-500 ease-out group-hover:w-28 group-hover:bg-brand-500"
+                />
+              </div>
             </Reveal>
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {brands.map((b, i) => (
@@ -1414,7 +1487,7 @@ export default async function HomePage() {
       )}
 
       {/* 12 — RESOURCES */}
-      <section className="section-alt section" id="resources">
+      {/* <section className="section-alt section" id="resources">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -1469,10 +1542,75 @@ export default async function HomePage() {
             </ul>
           )}
         </div>
-      </section>
+      </section> */}
+      {/* 12 — RESOURCES */}
+<section className="section-alt section" id="resources">
+  <div className="container-x">
+    <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
+      <div className="hidden md:block" />
+
+      <div className="group flex flex-col items-center text-center">
+        <h2 className="h2 mt-3 sm:whitespace-nowrap">
+          Catalogues &amp; technical documents
+        </h2>
+        <div
+          aria-hidden
+          className="mt-2 h-1 w-16 origin-center rounded-full bg-brand-600 transition-all duration-500 ease-out group-hover:w-28 group-hover:bg-brand-500"
+        />
+      </div>
+
+      <div className="flex justify-center md:justify-end">
+        <Link
+          href="/resources"
+          className="text-sm font-semibold text-brand-700"
+        >
+          All resources ➔
+        </Link>
+      </div>
+    </div>
+
+    {docs.length ? (
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+        {docs.map((d) => (
+          <li key={d.id}>
+            <a
+              href={d.fileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card flex items-center justify-between gap-4 p-5 hover:border-brand-500"
+            >
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-wider text-brand-600">
+                  {d.type}
+                </span>
+                <span className="mt-1 block font-semibold text-brand-950">
+                  {d.title}
+                </span>
+              </span>
+              <span className="text-sm font-semibold text-brand-700">
+                Download ↓
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul className="mt-8 flex flex-wrap gap-2">
+        {RESOURCE_TYPES.map((t) => (
+          <li
+            key={t}
+            className="rounded-full border border-line bg-white px-4 py-2 text-sm text-muted"
+          >
+            {t}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
 
       {/* 13 — FAQ */}
-      {faqs.length > 0 && (
+      {/* {faqs.length > 0 && (
         <section className="section" id="faq">
           <div className="container-x grid gap-10 lg:grid-cols-[1fr_2fr]">
             <div>
@@ -1485,7 +1623,7 @@ export default async function HomePage() {
             <FaqList items={faqs} />
           </div>
         </section>
-      )}
+      )} */}
 
       {/* 14 — QUOTE */}
       <section className="bg-brand-900 py-16 text-white lg:py-24" id="quote">

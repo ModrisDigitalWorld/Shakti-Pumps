@@ -80,7 +80,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   businessName: "Shakti Pumps",
   tagline: "Reliable Products. Practical Solutions. Responsive Support.",
   // Must match official KSB dealership documentation.
-  ksbDesignation: "KSB Dealer in Haryana",
+  ksbDesignation: "KSB Dealer in Karnal  Haryana",
   phone: "1234567890",
   enquiryPhone: "1234567890",
   supportPhone: "1234567890",

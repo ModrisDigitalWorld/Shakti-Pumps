@@ -36,7 +36,7 @@ export const NAV_LINKS = [
   { label: "Products", href: "/products" },
   { label: "KSB", href: "/ksb" },
   { label: "Spare Parts", href: "/spare-parts" },
-  { label: "Industries", href: "/industries" },
+  // { label: "Industries", href: "/industries" },
   { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
 ] as const;
