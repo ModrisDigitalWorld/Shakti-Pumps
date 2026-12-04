@@ -258,7 +258,7 @@ const SLIDES: Slide[] = [
   {
     image: "/slides/slide-4.jpg",
     eyebrow: "Couplings and Accessories",
-    line1: "Flexible couplings, Spacer Couplings",
+    line1: "Flexible couplings, Spacer Couplings,",
     line2: "Fluid Couplings And Tyre Couplings",
     line3: "For Exacting Power Transmission Applications.",
     href: "/products",
@@ -379,7 +379,7 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
                 {currentSlide.eyebrow}
               </p>
 
-              <h1 className="mt-2 text-xl font-bold uppercase leading-snug tracking-wide text-white sm:text-2xl md:text-2xl lg:text-2xl">
+              <h1 className="mt-2 text-2xl font-bold uppercase leading-snug tracking-wide text-white sm:text-2xl md:text-3xl lg:text-3xl">
                 <span className="block">{currentSlide.line1}</span>
                 <span className="block">{currentSlide.line2}</span>
                 <span className="block">{currentSlide.line3}</span>
@@ -391,14 +391,14 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
                 </p>
               )}
 
-              <div className="mt-6 sm:mt-8">
+              {/* <div className="mt-6 sm:mt-8">
                 <Link
                   href={currentSlide.href}
                   className="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-900 shadow-md transition-colors hover:bg-brand-100 active:scale-95 sm:px-8 sm:py-3"
                 >
                   {currentSlide.cta}
                 </Link>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
