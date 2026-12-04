@@ -47,7 +47,7 @@ export function Footer({
             Product categories
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {categories.map((c) => (
+                {categories.filter((c) => !c.parentId).map((c, i) => (
               <li key={c.id}>
                 <Link href={categoryHref(c)} className="hover:text-white">
                   {c.name}

@@ -1,8 +1,8 @@
 
 // import "server-only";
-// import { and, asc, count, desc, eq, ilike, ne, or, sql, type SQL } from "drizzle-orm";
+// import { and, asc, count, desc, eq, ilike, inArray, ne, or, sql, type SQL } from "drizzle-orm";
 // import { db } from "./db";
-// import { brands, categories, documents, faqs, industries, products, type Product, reviews } from "./db/schema";
+// import { brands, categories, documents, faqs, industries, products, reviews, type Product } from "./db/schema";
 // import { safe } from "./safe";
 
 // export type ProductRow = Product & {
@@ -121,12 +121,18 @@
 //         .innerJoin(brands, eq(products.brandId, brands.id))
 //         .where(live)
 //         .groupBy(brands.slug);
+//       const ty = await db()
+//         .select({ t: products.partType, n: count() })
+//         .from(products)
+//         .where(live)
+//         .groupBy(products.partType);
 //       return {
+//         types: Object.fromEntries(ty.filter((r) => r.t).map((r) => [r.t, r.n])) as Record<string, number>,
 //         categories: Object.fromEntries(cat.map((r) => [r.slug, r.n])) as Record<string, number>,
 //         brands: Object.fromEntries(br.map((r) => [r.slug, r.n])) as Record<string, number>,
 //       };
 //     },
-//     { categories: {} as Record<string, number>, brands: {} as Record<string, number> },
+//     { types: {} as Record<string, number>, categories: {} as Record<string, number>, brands: {} as Record<string, number> },
 //   );
 // }
 
@@ -230,14 +236,45 @@
 //     [] as { slug: string; kind: string; updatedAt: Date }[],
 //   );
 
-
-//   export const getReviews = () =>
+// export const getReviews = () =>
 //   safe(
 //     () => db().select().from(reviews).where(eq(reviews.published, true)).orderBy(asc(reviews.sortOrder), desc(reviews.id)).limit(40),
 //     [] as (typeof reviews.$inferSelect)[],
 //   );
 
+// /** Spare parts that fit the same brand or category as a product ("You may also need"). */
+// export async function getSparesFor(item: ProductRow, limit = 4) {
+//   return safe(async () => {
+//     const match: (SQL | undefined)[] = [];
+//     if (item.brandId) match.push(eq(products.brandId, item.brandId));
+//     if (item.categoryId) match.push(eq(products.categoryId, item.categoryId));
+//     if (!match.length) return [] as ProductRow[];
+//     const rows = await db()
+//       .select(productSelect)
+//       .from(products)
+//       .leftJoin(brands, eq(products.brandId, brands.id))
+//       .leftJoin(categories, eq(products.categoryId, categories.id))
+//       .where(and(eq(products.published, true), eq(products.kind, "spare"), or(...match)))
+//       .orderBy(desc(products.featured), asc(products.sortOrder), asc(products.name))
+//       .limit(limit);
+//     return rows.map(flatten);
+//   }, [] as ProductRow[]);
+// }
 
+// /** For the compare page: published products by slug, in the order given. */
+// export async function getProductsBySlugs(slugs: string[]) {
+//   return safe(async () => {
+//     if (!slugs.length) return [] as ProductRow[];
+//     const rows = await db()
+//       .select(productSelect)
+//       .from(products)
+//       .leftJoin(brands, eq(products.brandId, brands.id))
+//       .leftJoin(categories, eq(products.categoryId, categories.id))
+//       .where(and(eq(products.published, true), eq(products.kind, "product"), inArray(products.slug, slugs)));
+//     const by = new Map(rows.map((r) => [r.product.slug, flatten(r)]));
+//     return slugs.map((s) => by.get(s)).filter(Boolean) as ProductRow[];
+//   }, [] as ProductRow[]);
+// }
 
 
 
@@ -278,6 +315,8 @@ export interface SearchParams {
   q?: string;
   kind?: "product" | "spare";
   category?: string;
+  /** Several category slugs at once (a parent category plus its sub-categories). */
+  categorySlugs?: string[];
   brand?: string;
   application?: string;
   model?: string;
@@ -296,6 +335,7 @@ export async function searchProducts(p: SearchParams) {
       const conds: (SQL | undefined)[] = [eq(products.published, true)];
       if (p.kind) conds.push(eq(products.kind, p.kind));
       if (p.category) conds.push(eq(categories.slug, p.category));
+      if (p.categorySlugs?.length) conds.push(inArray(categories.slug, p.categorySlugs));
       if (p.brand) conds.push(eq(brands.slug, p.brand));
       if (p.type) conds.push(eq(products.partType, p.type));
       if (p.featured) conds.push(eq(products.featured, true));

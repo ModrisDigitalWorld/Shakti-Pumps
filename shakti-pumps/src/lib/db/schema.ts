@@ -6,6 +6,7 @@ export const categories = pgTable("categories", {
   id: serial("id").primaryKey(),
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
+  parentId: integer("parent_id"),
   description: text("description").notNull().default(""),
   imageUrl: text("image_url").notNull().default(""),
   /** Custom link target, e.g. /ksb. Empty → /products?category=<slug> */

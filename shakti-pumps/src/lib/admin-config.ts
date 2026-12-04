@@ -464,6 +464,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       { name: "href", label: "Custom link", type: "text", half: true, help: "Leave empty to link to the filtered product list." },
       { name: "selectable", label: "Products can be assigned to this category", type: "boolean", half: true },
       { name: "sortOrder", label: "Sort order", type: "number", half: true },
+      { name: "parentId", label: "Parent category", type: "relation", relation: "categories", half: true, help: "Leave empty for a main category such as Pumps or Valves. Choose the main category for a sub-category such as Centrifugal Pumps." },
     ],
   },
   industries: {

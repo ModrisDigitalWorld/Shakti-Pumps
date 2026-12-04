@@ -26,7 +26,7 @@ export default async function KsbPage() {
   return (
     <>
       <PageHero eyebrow={s.ksbDesignation} title="KSB Products. Reliable Support.">
-        {s.businessName} provides KSB products and related requirements for customers in Haryana, including relevant pumps, valves and spare parts.
+        {s.businessName} provides KSB products and related requirements for customers in Karnal Haryana, including relevant pumps, valves and spare parts.
       </PageHero>
 
       <section className="section !pb-10">

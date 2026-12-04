@@ -1142,7 +1142,7 @@ export default async function HomePage() {
             </div>
           </Reveal>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c, i) => (
+         {categories.filter((c) => !c.parentId).map((c, i) => (
               <Reveal key={c.id} delay={i * 80} className="h-full">
                 <Link
                   href={categoryHref(c)}
@@ -1171,9 +1171,9 @@ export default async function HomePage() {
                       {c.name}
                     </h3>
 
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                    {/* <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
                       {c.description}
-                    </p>
+                    </p> */}
 
                     <div className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:text-brand-700">
                       <span>{c.ctaLabel}</span>
@@ -1190,26 +1190,9 @@ export default async function HomePage() {
       </section>
 
       {/* 04 — FEATURED */}
-      {featured.items.length > 0 && (
+      {/* {featured.items.length > 0 && (
         <section className="section" id="featured">
           <div className="container-x">
-            {/* <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="eyebrow">Featured Products</p>
-                  <h2 className="h2">Selected products</h2>
-                </div>
-                <Link
-                  href="/products"
-                  className="group inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-opacity duration-300 hover:opacity-80"
-                >
-                  <span>View all products</span>
-                  <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">
-                    ➔
-                  </span>
-                </Link>
-              </div>
-            </Reveal> */}
             <Reveal>
               <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
                 <div className="hidden md:block" />
@@ -1246,7 +1229,7 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
 
       {/* 05 — KSB */}
       {/* <section className="bg-brand-950 text-white" id="ksb">
@@ -1298,13 +1281,9 @@ export default async function HomePage() {
       </section> */}
 
       {/* 08 — INDUSTRIES */}
-      {industries.length > 0 && (
+      {/* {industries.length > 0 && (
         <section className="section-alt section" id="industries">
           <div className="container-x">
-            {/* <Reveal>
-              <p className="eyebrow">Applications</p>
-              <h2 className="h2">Solutions for Different Applications</h2>
-            </Reveal> */}
             <Reveal>
               <div className="group flex flex-col items-center text-center">
                 <h2 className="h2 mt-2  sm:whitespace-nowrap">
@@ -1351,7 +1330,7 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
 
       {/* 09 — WHY */}
       <section className="section bg-white py-16" id="why">
