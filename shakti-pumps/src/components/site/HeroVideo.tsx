@@ -178,10 +178,6 @@
 //   );
 // }
 
-
-
-
-
 // "use client";
 
 // import { useEffect, useRef, useState } from "react";
@@ -290,10 +286,6 @@
 //     </section>
 //   );
 // }
-
-
-
-
 
 // "use client";
 
@@ -410,8 +402,6 @@
 //   );
 // }
 
-
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -453,7 +443,7 @@ export function HeroVideo({ ksbDesignation }: { ksbDesignation: string }) {
       aria-label="Hero showcase"
       className="relative isolate bg-brand-950 text-white"
     >
-      <div className="grid grid-cols-[minmax(0,1fr)] min-h-[34rem] sm:min-h-[36rem] lg:min-h-[38rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] min-h-[44rem] sm:min-h-[36rem] lg:min-h-[38rem]">
         {/* Background video layer (overflow-hidden kept here so dropdown isn't clipped) */}
         <div
           className="absolute inset-0 overflow-hidden pointer-events-none z-0 bg-brand-950"
@@ -507,13 +497,14 @@ export function HeroVideo({ ksbDesignation }: { ksbDesignation: string }) {
                 </p>
               )}
 
-              <h1 className="mt-4 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-lg sm:mt-5 sm:text-5xl lg:text-[3.5rem]">
-               {/* Shakti Pumps High-Performance Pumps, &amp;  Motors, Valves & Spare Parts */}
-                 Shakti Pumps Karnal
+              <h1 className="mt-4 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-lg sm:mt-5 sm:text-5xl lg:text-[3.5rem] uppercase">
+                {/* Shakti Pumps High-Performance Pumps, &amp;  Motors, Valves & Spare Parts */}
+                Shakti Pumps Karnal Haryana
               </h1>
 
               <p className="mx-auto mt-3 max-w-3xl font-sans text-sm font-normal text-white/95 drop-shadow sm:mt-4 sm:text-xl">
-               Engineered for Reliability, Delivering Industrial Excellence
+                Shakti Pumps High-Performance Industrial Pumps, Electric Motors,
+                Valves & Spare Parts.
               </p>
 
               <div className="mx-auto mt-6 max-w-2xl">
