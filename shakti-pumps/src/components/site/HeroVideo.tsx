@@ -453,7 +453,7 @@ export function HeroVideo({ ksbDesignation }: { ksbDesignation: string }) {
       aria-label="Hero showcase"
       className="relative isolate bg-brand-950 text-white"
     >
-      <div className="grid grid-cols-[minmax(0,1fr)] min-h-[28rem] sm:min-h-[34rem] lg:min-h-[38rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] min-h-[34rem] sm:min-h-[36rem] lg:min-h-[38rem]">
         {/* Background video layer (overflow-hidden kept here so dropdown isn't clipped) */}
         <div
           className="absolute inset-0 overflow-hidden pointer-events-none z-0 bg-brand-950"

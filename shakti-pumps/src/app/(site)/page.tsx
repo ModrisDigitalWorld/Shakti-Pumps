@@ -1083,8 +1083,8 @@ export default async function HomePage() {
   return (
     <>
       {/* 01 — HERO */}
-      {/* <HeroVideo ksbDesignation={s.ksbDesignation} /> */}
-      <HeroSlider ksbDesignation={s.ksbDesignation} />
+      <HeroVideo ksbDesignation={s.ksbDesignation} />
+      {/* <HeroSlider ksbDesignation={s.ksbDesignation} /> */}
 
       {/* STATS */}
       {/* {stats.length > 0 && (
@@ -1142,49 +1142,51 @@ export default async function HomePage() {
             </div>
           </Reveal>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-         {categories.filter((c) => !c.parentId).map((c, i) => (
-              <Reveal key={c.id} delay={i * 80} className="h-full">
-                <Link
-                  href={categoryHref(c)}
-                  className="card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-0 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-xl"
-                >
-                  {c.imageUrl && (
-                    <div className="relative overflow-hidden bg-slate-100">
-                      <Img
-                        src={c.imageUrl}
-                        alt={c.name}
-                        ratio="16/9"
-                        className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                    </div>
-                  )}
+            {categories
+              .filter((c) => !c.parentId)
+              .map((c, i) => (
+                <Reveal key={c.id} delay={i * 80} className="h-full">
+                  <Link
+                    href={categoryHref(c)}
+                    className="card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-0 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-xl"
+                  >
+                    {c.imageUrl && (
+                      <div className="relative overflow-hidden bg-slate-100">
+                        <Img
+                          src={c.imageUrl}
+                          alt={c.name}
+                          ratio="16/9"
+                          className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                      </div>
+                    )}
 
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center justify-center rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-600 ring-1 ring-inset ring-brand-500/10">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                    </div>
+                    <div className="flex flex-1 flex-col p-6 sm:p-7">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center justify-center rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-600 ring-1 ring-inset ring-brand-500/10">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                      </div>
 
-                    <h3 className="mt-4 text-lg font-bold uppercase tracking-wide text-slate-900 transition-colors duration-200 group-hover:text-brand-600">
-                      {c.name}
-                    </h3>
+                      <h3 className="mt-4 text-lg font-bold uppercase tracking-wide text-slate-900 transition-colors duration-200 group-hover:text-brand-600">
+                        {c.name}
+                      </h3>
 
-                    {/* <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                      {/* <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
                       {c.description}
                     </p> */}
 
-                    <div className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:text-brand-700">
-                      <span>{c.ctaLabel}</span>
-                      <span className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5">
-                        ➜
-                      </span>
+                      <div className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:text-brand-700">
+                        <span>{c.ctaLabel}</span>
+                        <span className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5">
+                          ➜
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+                  </Link>
+                </Reveal>
+              ))}
           </div>
         </div>
       </section>
@@ -1420,8 +1422,8 @@ export default async function HomePage() {
             <Reveal>
               <div className="group flex flex-col items-center text-center">
                 <h2 className="h2 mt-3 sm:whitespace-nowrap">
-                  {/* Brands we deal with */}
-                  Authorised Dealers
+                  Brands we deal with
+                  {/* Authorised Dealers */}
                 </h2>
                 <div
                   aria-hidden
@@ -1524,70 +1526,70 @@ export default async function HomePage() {
         </div>
       </section> */}
       {/* 12 — RESOURCES */}
-<section className="section-alt section" id="resources">
-  <div className="container-x">
-    <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
-      <div className="hidden md:block" />
+      <section className="section-alt section" id="resources">
+        <div className="container-x">
+          <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
+            <div className="hidden md:block" />
 
-      <div className="group flex flex-col items-center text-center">
-        <h2 className="h2 mt-3 sm:whitespace-nowrap">
-          Catalogues &amp; technical documents
-        </h2>
-        <div
-          aria-hidden
-          className="mt-2 h-1 w-16 origin-center rounded-full bg-brand-600 transition-all duration-500 ease-out group-hover:w-28 group-hover:bg-brand-500"
-        />
-      </div>
+            <div className="group flex flex-col items-center text-center">
+              <h2 className="h2 mt-3 sm:whitespace-nowrap">
+                Catalogues &amp; technical documents
+              </h2>
+              <div
+                aria-hidden
+                className="mt-2 h-1 w-16 origin-center rounded-full bg-brand-600 transition-all duration-500 ease-out group-hover:w-28 group-hover:bg-brand-500"
+              />
+            </div>
 
-      <div className="flex justify-center md:justify-end">
-        <Link
-          href="/resources"
-          className="text-sm font-semibold text-brand-700"
-        >
-          All resources ➔
-        </Link>
-      </div>
-    </div>
+            <div className="flex justify-center md:justify-end">
+              <Link
+                href="/resources"
+                className="text-sm font-semibold text-brand-700"
+              >
+                All resources ➔
+              </Link>
+            </div>
+          </div>
 
-    {docs.length ? (
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-        {docs.map((d) => (
-          <li key={d.id}>
-            <a
-              href={d.fileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card flex items-center justify-between gap-4 p-5 hover:border-brand-500"
-            >
-              <span>
-                <span className="block text-xs font-semibold uppercase tracking-wider text-brand-600">
-                  {d.type}
-                </span>
-                <span className="mt-1 block font-semibold text-brand-950">
-                  {d.title}
-                </span>
-              </span>
-              <span className="text-sm font-semibold text-brand-700">
-                Download ↓
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <ul className="mt-8 flex flex-wrap gap-2">
-        {RESOURCE_TYPES.map((t) => (
-          <li
-            key={t}
-            className="rounded-full border border-line bg-white px-4 py-2 text-sm text-muted"
-          >
-            {t}
-          </li>
-        ))}
-      </ul>
-    )}
-  </div>
-</section>
+          {docs.length ? (
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {docs.map((d) => (
+                <li key={d.id}>
+                  <a
+                    href={d.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="card flex items-center justify-between gap-4 p-5 hover:border-brand-500"
+                  >
+                    <span>
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-brand-600">
+                        {d.type}
+                      </span>
+                      <span className="mt-1 block font-semibold text-brand-950">
+                        {d.title}
+                      </span>
+                    </span>
+                    <span className="text-sm font-semibold text-brand-700">
+                      Download ↓
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {RESOURCE_TYPES.map((t) => (
+                <li
+                  key={t}
+                  className="rounded-full border border-line bg-white px-4 py-2 text-sm text-muted"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
 
       {/* 13 — FAQ */}
       {/* {faqs.length > 0 && (
