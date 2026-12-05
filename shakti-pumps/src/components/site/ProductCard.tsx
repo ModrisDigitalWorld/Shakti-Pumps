@@ -117,7 +117,7 @@ export function ProductCard({ p, layout = "grid" }: { p: ProductRow; layout?: "g
           alt={p.name}
           fit="cover"
           className={
-            "aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 " + (row ? "sm:h-full sm:w-72" : "")
+            "aspect-[2/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 " + (row ? "sm:h-full sm:w-72" : "")
           }
         />
         {p.brandName && (

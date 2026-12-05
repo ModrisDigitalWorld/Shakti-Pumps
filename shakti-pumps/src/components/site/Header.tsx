@@ -324,7 +324,6 @@ export function Header({ name, menu = {}, topbar }: { name: string; menu?: NavMe
               {topbar.badge ? (
                 <span className="inline-flex items-center gap-2 rounded-md bg-brand-600 px-3 py-1 font-semibold">
                   {topbar.badge}
-                  <ArrowRight size={13} aria-hidden />
                 </span>
               ) : (
                 <span />

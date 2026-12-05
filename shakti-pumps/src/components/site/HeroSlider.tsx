@@ -264,6 +264,15 @@ const SLIDES: Slide[] = [
     href: "/products",
     cta: "Read More",
   },
+    {
+    image: "/slides/slide-5.jpg",
+    eyebrow: " Industrial components",
+    line1: "Industrial Pumps, Electric Motors,",
+    line2: "Industrial Valves, Spare Parts",
+    line3: "",
+    href: "/products",
+    cta: "Read More",
+  },
 ];
 
 const DELAY = 3000;
@@ -369,7 +378,7 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
           );
         })}
 
-        <div className="relative col-start-1 row-start-1 z-40 flex items-center pt-16 md:pt-[6.5rem]">
+        <div className="relative col-start-1 row-start-1 z-40 flex items-center pt-14 md:pt-[6.5rem]">
           <div
             key={i}
             className="w-full px-6 pb-20 pt-6 text-left animate-rise sm:px-10 sm:py-14 lg:px-16"

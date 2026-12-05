@@ -1,3 +1,4 @@
+
 // import Link from "next/link";
 // import { Img } from "./Img";
 // import { CompareButton } from "./CompareButton";
@@ -31,7 +32,7 @@
 //  */
 // export function CategoryProducts({
 //   category,
-//   categories,
+//   sidebar,
 //   items,
 //   total,
 //   page,
@@ -39,7 +40,7 @@
 //   pageHref,
 // }: {
 //   category: Cat;
-//   categories: Cat[];
+//   sidebar: Cat[];
 //   items: ProductRow[];
 //   total: number;
 //   page: number;
@@ -61,10 +62,7 @@
 //             <span aria-hidden className="h-px flex-1 bg-brand-600" />
 //           </div>
 //           <ul className="mt-4">
-//             <li className="border-b border-line">
-//               <Link href="/products" className="block py-3 text-[15px] text-ink transition-colors hover:text-brand-700">All products</Link>
-//             </li>
-//             {categories.map((c) => {
+//             {sidebar.map((c) => {
 //               const on = c.slug === category.slug;
 //               return (
 //                 <li key={c.id} className="border-b border-line last:border-0">
@@ -111,7 +109,7 @@
 //                   <article key={p.id} className="grid gap-6 rounded-lg border border-line bg-white p-5 sm:p-7 md:grid-cols-[13rem_minmax(0,1fr)]">
 //                     <Link href={href} aria-label={p.name} className="block self-start">
 //                       <div className="rounded-sm border-[6px] border-[#d1d5db] bg-white p-1">
-//                         <Img src={p.imageUrl} alt={p.name} fit="cover" className="aspect-[4/3] w-full object-cover" />
+//                         <Img src={p.imageUrl} alt={p.name} fit="cover" className="aspect-[5/4] w-full object-cover" />
 //                       </div>
 //                     </Link>
 //                     <div className="min-w-0">
@@ -264,10 +262,10 @@ export function CategoryProducts({
                 const href = productHref(p);
                 const quote = `/get-a-quote?${new URLSearchParams({ product: p.name }).toString()}`;
                 return (
-                  <article key={p.id} className="grid gap-6 rounded-lg border border-line bg-white p-5 sm:p-7 md:grid-cols-[13rem_minmax(0,1fr)]">
+                  <article key={p.id} className="grid gap-6 rounded-lg border border-line bg-white p-5 sm:p-7 md:grid-cols-[17rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)]">
                     <Link href={href} aria-label={p.name} className="block self-start">
                       <div className="rounded-sm border-[6px] border-[#d1d5db] bg-white p-1">
-                        <Img src={p.imageUrl} alt={p.name} fit="cover" className="aspect-[4/3] w-full object-cover" />
+                        <Img src={p.imageUrl} alt={p.name} fit="cover" className="aspect-[5/4] w-full object-cover" />
                       </div>
                     </Link>
                     <div className="min-w-0">

@@ -1420,7 +1420,8 @@ export default async function HomePage() {
             <Reveal>
               <div className="group flex flex-col items-center text-center">
                 <h2 className="h2 mt-3 sm:whitespace-nowrap">
-                  Brands we deal with
+                  {/* Brands we deal with */}
+                  Authorised Dealers
                 </h2>
                 <div
                   aria-hidden
