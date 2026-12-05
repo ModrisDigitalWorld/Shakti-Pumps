@@ -1083,8 +1083,8 @@ export default async function HomePage() {
   return (
     <>
       {/* 01 — HERO */}
-      <HeroVideo ksbDesignation={s.ksbDesignation} />
-      {/* <HeroSlider ksbDesignation={s.ksbDesignation} /> */}
+      {/* <HeroVideo ksbDesignation={s.ksbDesignation} /> */}
+      <HeroSlider ksbDesignation={s.ksbDesignation} />
 
       {/* STATS */}
       {/* {stats.length > 0 && (

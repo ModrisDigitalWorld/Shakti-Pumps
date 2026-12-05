@@ -331,7 +331,7 @@ export function Header({ name, menu = {}, topbar }: { name: string; menu?: NavMe
               <div className="flex items-center gap-5">
                 <a href={telHref(topbar.phone)} className="inline-flex items-center gap-2 transition-colors hover:text-brand-200">
                   <Phone size={14} aria-hidden />
-                  Call us {topbar.phone}
+                  Call us  {topbar.phone}
                 </a>
                 <span aria-hidden className="h-3 w-px bg-white/30" />
                 <a href={`mailto:${topbar.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-brand-200">

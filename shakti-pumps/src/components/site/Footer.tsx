@@ -104,9 +104,9 @@ export function Footer({
               <CookieSettingsButton className="hover:text-white" />
             </li>
             <li>
-              <Link href="/admin" className="hover:text-white">
+              {/* <Link href="/admin" className="hover:text-white">
                 Login
-              </Link>
+              </Link> */}
             </li>
           </ul>
         </div>
