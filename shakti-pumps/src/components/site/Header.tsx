@@ -217,7 +217,6 @@
 
 
 
-
 "use client";
 
 import Link from "next/link";
@@ -248,7 +247,11 @@ function Dropdown({ children, items, allHref }: { children: React.ReactNode; ite
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pathname = usePathname();
-  useEffect(() => setOpen(false), [pathname]);
+  const [cur, setCur] = useState("");
+  useEffect(() => {
+    setOpen(false);
+    setCur(window.location.pathname + window.location.search);
+  }, [pathname]);
   useEffect(() => () => clearTimeout(timer.current), []);
   const show = () => {
     clearTimeout(timer.current);
@@ -271,21 +274,34 @@ function Dropdown({ children, items, allHref }: { children: React.ReactNode; ite
       {children}
       <div
         className={cn(
-          "absolute left-1/2 top-full z-50 w-[19rem] -translate-x-1/2 pt-4 transition-all duration-200",
+          "absolute left-0 top-full z-50 w-max min-w-[17rem] max-w-[26rem] pt-4 transition-all duration-200",
           open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0",
         )}
       >
-        <div data-lenis-prevent className="max-h-[70vh] overflow-y-auto rounded-2xl border border-line bg-white p-2 shadow-[0_24px_60px_-24px_rgb(15_23_42/0.4)]">
+        <div data-lenis-prevent className="max-h-[70vh] overflow-y-auto rounded-2xl bg-brand-900 p-2 shadow-[0_28px_60px_-20px_rgb(15_23_42/0.55)]">
           <ul>
-            {items.map((it) => (
-              <li key={it.href + it.label}>
-                <Link href={it.href} className="block rounded-xl px-3.5 py-2.5 text-[13px] font-medium normal-case tracking-normal text-ink transition-colors hover:bg-brand-50 hover:text-brand-800">
-                  {it.label}
-                </Link>
-              </li>
-            ))}
+            {items.map((it) => {
+              const on = !it.href.includes("#") && it.href === cur;
+              return (
+                <li key={it.href + it.label}>
+                  <Link
+                    href={it.href}
+                    aria-current={on ? "page" : undefined}
+                    className={cn(
+                      "block rounded-xl px-5 py-3 text-[15px] font-medium normal-case tracking-normal transition-colors",
+                      on ? "bg-red-600 text-white" : "text-white hover:bg-red-600",
+                    )}
+                  >
+                    {it.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-          <Link href={allHref} className="mt-1 flex items-center justify-between rounded-xl bg-surface px-3.5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-800 hover:bg-brand-50">
+          <Link
+            href={allHref}
+            className="mt-1 flex items-center justify-between rounded-xl border-t border-white/15 px-5 pb-2 pt-4 text-[12px] font-semibold uppercase tracking-[0.1em] text-brand-200 transition-colors hover:text-white"
+          >
             View all
             <ArrowRight size={14} aria-hidden />
           </Link>

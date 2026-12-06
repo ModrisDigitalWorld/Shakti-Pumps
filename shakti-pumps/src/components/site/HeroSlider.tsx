@@ -1,4 +1,3 @@
-
 // "use client";
 
 // import { useCallback, useEffect, useState } from "react";
@@ -207,10 +206,6 @@
 //   );
 // }
 
-
-
-
-
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -264,7 +259,7 @@ const SLIDES: Slide[] = [
     href: "/products",
     cta: "Read More",
   },
-    {
+  {
     image: "/slides/slide-5.jpg",
     eyebrow: " Industrial components",
     line1: "Industrial Pumps, Electric Motors,",
@@ -351,7 +346,8 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
       className="relative isolate w-full overflow-hidden bg-brand-950 font-['Times_New_Roman',Times,serif] text-white focus:outline-none focus:ring-2 focus:ring-brand-400"
     >
       {/* Responsive height across mobile, tablet, and desktop */}
-      <div className="grid min-h-[32rem] w-full sm:min-h-[38rem] md:min-h-[36rem] lg:min-h-[38rem]">
+      <div className="grid min-h-[38.25rem] w-full sm:min-h-[40.25rem] md:min-h-[34.25rem] lg:min-h-[43.25rem]">
+        {" "}
         {SLIDES.map((slide, idx) => {
           const active = idx === i;
           return (
@@ -362,7 +358,7 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
               aria-label={`${idx + 1} of ${n}`}
               aria-hidden={!active}
               className={cn(
-                "pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-700",
+                "pointer-events-none absolute inset-x-0 bottom-0 top-[5.25rem] overflow-hidden transition-opacity duration-700",
                 active ? "z-10 opacity-100" : "z-0 opacity-0",
               )}
             >
@@ -377,7 +373,6 @@ export function HeroSlider({ ksbDesignation }: { ksbDesignation: string }) {
             </div>
           );
         })}
-
         <div className="relative col-start-1 row-start-1 z-40 flex items-center pt-14 md:pt-[6.5rem]">
           <div
             key={i}
