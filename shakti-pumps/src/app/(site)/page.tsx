@@ -1161,7 +1161,6 @@ export default async function HomePage() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                       </div>
                     )}
-
                     <div className="flex flex-1 flex-col p-6 sm:p-7">
                       <div className="flex items-center justify-between">
                         <span className="inline-flex items-center justify-center rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-600 ring-1 ring-inset ring-brand-500/10">

@@ -35,6 +35,8 @@
 //   q?: string;
 //   kind?: "product" | "spare";
 //   category?: string;
+//   /** Several category slugs at once (a parent category plus its sub-categories). */
+//   categorySlugs?: string[];
 //   brand?: string;
 //   application?: string;
 //   model?: string;
@@ -53,6 +55,7 @@
 //       const conds: (SQL | undefined)[] = [eq(products.published, true)];
 //       if (p.kind) conds.push(eq(products.kind, p.kind));
 //       if (p.category) conds.push(eq(categories.slug, p.category));
+//       if (p.categorySlugs?.length) conds.push(inArray(categories.slug, p.categorySlugs));
 //       if (p.brand) conds.push(eq(brands.slug, p.brand));
 //       if (p.type) conds.push(eq(products.partType, p.type));
 //       if (p.featured) conds.push(eq(products.featured, true));
@@ -279,6 +282,8 @@
 
 
 
+
+
 import "server-only";
 import { and, asc, count, desc, eq, ilike, inArray, ne, or, sql, type SQL } from "drizzle-orm";
 import { db } from "./db";
@@ -468,16 +473,42 @@ export async function getApplicationOptions(kind?: "product" | "spare") {
   }, [] as string[]);
 }
 
-export const getCategories = (selectableOnly = false) =>
-  safe(
-    () =>
-      db()
-        .select()
-        .from(categories)
-        .where(selectableOnly ? eq(categories.selectable, true) : undefined)
-        .orderBy(asc(categories.sortOrder), asc(categories.id)),
-    [] as (typeof categories.$inferSelect)[],
-  );
+type CategoryRow = typeof categories.$inferSelect;
+
+/**
+ * Shown on the home page / menus only when the database cannot be reached AND nothing was loaded earlier
+ * (for example the first visit after the free database went to sleep). Edit the names to match your categories.
+ */
+const FALLBACK_CATEGORIES = [
+  "Industrial Pumps, System & Spares",
+  "Electric Motors & Spares",
+  "Valves",
+  "KSB Products",
+  "Spare Parts",
+  "Couplings",
+].map(
+  (name, i) =>
+    ({ id: -(i + 1), name, slug: `fallback-${i + 1}`, href: "/products", description: null, imageUrl: null, ctaLabel: "View Products", parentId: null, selectable: true, sortOrder: i }) as unknown as CategoryRow,
+);
+
+/** Last successful result per key, so a sleeping database does not blank the page. */
+const lastGood = new Map<string, unknown>();
+
+export const getCategories = async (selectableOnly = false): Promise<CategoryRow[]> => {
+  const key = `categories:${selectableOnly}`;
+  try {
+    const rows = await db()
+      .select()
+      .from(categories)
+      .where(selectableOnly ? eq(categories.selectable, true) : undefined)
+      .orderBy(asc(categories.sortOrder), asc(categories.id));
+    lastGood.set(key, rows);
+    return rows;
+  } catch (e) {
+    console.error("[getCategories] database unreachable, using last known list", e);
+    return (lastGood.get(key) as CategoryRow[] | undefined) ?? FALLBACK_CATEGORIES;
+  }
+};
 
 export const getBrands = () =>
   safe(
