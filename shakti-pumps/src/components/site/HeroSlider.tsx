@@ -223,6 +223,15 @@ interface Slide {
 }
 
 const SLIDES: Slide[] = [
+    {
+    image: "/slides/slide-4.jpg",
+    eyebrow: "Couplings and Accessories",
+    line1: "Flexible couplings, Spacer Couplings,",
+    line2: "Fluid Couplings And Tyre Couplings",
+    line3: "For Exacting Power Transmission Applications.",
+    href: "/products",
+    cta: "Read More",
+  },
   {
     image: "/slides/slide-1.jpg",
     eyebrow: "Electric Motors",
@@ -247,15 +256,6 @@ const SLIDES: Slide[] = [
     line1: "Centrifugal Pumps, Submersible Pumps",
     line2: "Hydro pneumatic Systems And",
     line3: "Fire Fighting Pumps & System",
-    href: "/products",
-    cta: "Read More",
-  },
-  {
-    image: "/slides/slide-4.jpg",
-    eyebrow: "Couplings and Accessories",
-    line1: "Flexible couplings, Spacer Couplings,",
-    line2: "Fluid Couplings And Tyre Couplings",
-    line3: "For Exacting Power Transmission Applications.",
     href: "/products",
     cta: "Read More",
   },
