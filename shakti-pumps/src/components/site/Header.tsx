@@ -368,7 +368,7 @@ export function Header({ name, menu = {}, topbar }: { name: string; menu?: NavMe
             </Link>
 
             {/* numbered nav group */}
-            <nav aria-label="Main" className="hidden items-center gap-0.5 rounded-full border border-line bg-surface p-1 md:flex">
+            <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-line bg-surface p-1 md:flex">
               {NAV_LINKS.map((l, i) => {
                 const on = active(l.href);
                 const sub = menu[l.href];

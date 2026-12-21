@@ -160,7 +160,7 @@ function Photo({ src, alt, empty }: { src?: string; alt: string; empty: string }
     <Img
       src={src}
       alt={alt}
-      ratio="9/7"
+      ratio="9/9"
       className="rounded-3xl shadow-[0_24px_60px_-28px_rgb(15_23_42/0.45)]"
       sizes="(min-width: 1024px) 40vw, 100vw"
     />
